@@ -17,6 +17,8 @@ export interface Project {
     techStack: string[];     // Technologies used (shown as tags)
     githubUrl?: string;      // Optional: GitHub repo link
     externalUrl?: string;    // Optional: External link (for Publications)
+    bookUrl?: string;        // Optional: Link to the published book/paper (for Publications)
+    bookPage?: number;       // Optional: Page number in the book (for Publications)
     abstract?: string;       // Optional: Long abstract for detailed view
     domain: "Design" | "Development" | "Publications";
 }
@@ -106,6 +108,21 @@ export const projects: Project[] = [
     // 🔧 Add more Development projects here
 
     // ── PUBLICATIONS ─────────────────────────────────────────────────────────
+    {
+        id: "7",
+        slug: "cyber-physical-systems-architecture",
+        title: "An Overview of Architecture in Cyber Physical Systems",
+        description: "A Springer LNCS paper studying the architectural evolution of Cyber Physical Systems from Industry 3.0 to Industry 4.0, examining cybersecurity challenges across architecture layers and future directions including Industry 5.0 and digital twins.",
+        abstract: `Throughout the evolution of industries, the processes have shifted from large, complex, manual-dependent systems to scalable, automated, intelligent systems. Each industrial revolution emerged as a response to the challenges of the previous one. Cyber Physical Systems have proven to be a foundational base in this transformation by enabling a connection between the physical and software systems. Industry 3.0 emphasized automation through electricity, while Industry 4.0 centers on digitalization and embedding cognitive, decision-making intelligence into machines. The paramount feature that Cyber Physical Systems exhibit is the management and supervision of hardware components with the help of computing elements to control the physical systems. This paper studies the architectural evolution of CPS from Industry 3.0 to Industry 4.0 and highlights the challenges in the architectures. We further discuss the role of cybersecurity while pointing to the severity of cyber-attacks in various architecture layers and outline the future directions including Industry 5.0, human-centric CPS and integration of digital twins and sustainable systems.`,
+        year: "2025",
+        role: "2025 · Conference Paper · Springer LNCS",
+        gradient: "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)",
+        categories: ["Research", "Cyber Physical Systems", "Cybersecurity"],
+        techStack: ["Research", "Systems Architecture", "Cybersecurity"],
+        bookUrl: "https://tidd.ly/4gxgIVm",
+        bookPage: 570,
+        domain: "Publications"
+    },
     {
         id: "6",
         slug: "automotive-cybersecurity",

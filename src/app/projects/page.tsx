@@ -167,15 +167,13 @@ export default function Projects() {
               } as React.CSSProperties}
             >
               {/* Card Visual content - Conditional rendering based on domain + publish state */}
-              {project.domain === "Publications" && project.externalUrl ? (
-                // Published paper → external link
-                <a 
-                  href={project.externalUrl} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className={styles.cardInner}
-                >
+              {project.domain === "Publications" ? (
+                // Published paper or book chapter → always go to internal abstract page
+                <Link href={`/projects/${project.slug}`} className={styles.cardInner}>
                   <div className={styles.cardPreview} style={{ background: project.gradient }}>
+                    {!project.bookUrl && !project.externalUrl && (
+                      <div className={styles.pendingBadge}>✦ Accepted · Coming Soon</div>
+                    )}
                     <div className={styles.projectOverlay}>
                       <div className={styles.overlayContent}>
                         <h3 className={styles.overlayTitle}>{project.title}</h3>
@@ -197,25 +195,9 @@ export default function Projects() {
                       Read Paper →
                     </div>
                   </div>
-                </a>
-              ) : project.domain === "Publications" && !project.externalUrl ? (
-                // Accepted but not yet published → clickable internal link to abstract
-                <Link href={`/projects/${project.slug}`} className={styles.cardInner}>
-                  <div className={styles.cardPreview} style={{ background: project.gradient }}>
-                    <div className={styles.pendingBadge}>✦ Accepted · Coming Soon</div>
-                  </div>
-                  <div className={styles.cardContent}>
-                    <div className={styles.cardMeta}>
-                      <span>{project.role}</span>
-                    </div>
-                    <h2 className={styles.projectTitle}>{project.title}</h2>
-                    <p className={styles.projectDesc}>{project.description}</p>
-                    <div className={styles.cardAction}>
-                      Explore Paper &rarr;
-                    </div>
-                  </div>
                 </Link>
               ) : (
+
                 // Design / Development project → internal case study link
                 <Link href={`/projects/${project.slug}`} className={styles.cardInner}>
                   <div className={styles.cardPreview} style={{ background: project.gradient }}>

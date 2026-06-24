@@ -103,6 +103,63 @@ export default function ProjectDetail() {
                 View on GitHub
              </a>
         )}
+
+        {/* READ BOOK BUTTON - Only shows if bookUrl exists (Publications) */}
+        {project.bookUrl && (
+          <motion.div
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.35 }}
+            style={{ marginTop: '2.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem' }}
+          >
+            {project.bookPage && (
+              <p style={{
+                color: 'var(--text-secondary)',
+                fontSize: '0.85rem',
+                letterSpacing: '0.05em',
+                textTransform: 'uppercase',
+                margin: 0,
+              }}>
+                📖 Chapter available on page {project.bookPage} of the book
+              </p>
+            )}
+            <a
+              href={project.bookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                padding: '0.85rem 2.2rem',
+                background: 'linear-gradient(135deg, var(--accent), #a78bfa)',
+                color: '#fff',
+                borderRadius: '50px',
+                fontFamily: 'var(--font-outfit)',
+                fontWeight: 600,
+                fontSize: '0.95rem',
+                letterSpacing: '0.03em',
+                textDecoration: 'none',
+                boxShadow: '0 4px 24px rgba(139, 92, 246, 0.35)',
+                transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+              }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLAnchorElement).style.transform = 'translateY(-2px)';
+                (e.currentTarget as HTMLAnchorElement).style.boxShadow = '0 8px 32px rgba(139, 92, 246, 0.5)';
+              }}
+              onMouseLeave={e => {
+                (e.currentTarget as HTMLAnchorElement).style.transform = 'translateY(0)';
+                (e.currentTarget as HTMLAnchorElement).style.boxShadow = '0 4px 24px rgba(139, 92, 246, 0.35)';
+              }}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+              Read Book
+            </a>
+          </motion.div>
+        )}
       </header>
 
       {/* ========================================
