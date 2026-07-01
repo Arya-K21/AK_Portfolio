@@ -55,8 +55,7 @@
     transparent 70%
   );
   
-  /* Soft blur for dreamy effect */
-  filter: blur(60px);
+  /* Soft blur removed for performance, radial-gradient is already smooth */
   
   /* Gentle breathing animation */
   animation: gentleGlow 8s ease-in-out infinite;

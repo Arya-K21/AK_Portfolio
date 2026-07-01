@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useId, useEffect, CSSProperties } from 'react';
+import React, { useRef, useId, useEffect, useState, CSSProperties } from 'react';
 import { animate, useMotionValue, AnimationPlaybackControls } from 'framer-motion';
 import styles from './etheral-shadow.module.css';
 
@@ -66,7 +66,17 @@ export function EtheralShadow({
     title = "Etheral Shadows"
 }: ShadowOverlayProps) {
     const id = useInstanceId();
-    const animationEnabled = animation && animation.scale > 0;
+    const [isDesktop, setIsDesktop] = useState(false);
+    
+    useEffect(() => {
+        const checkDesktop = () => setIsDesktop(window.innerWidth > 768);
+        checkDesktop();
+        window.addEventListener('resize', checkDesktop);
+        return () => window.removeEventListener('resize', checkDesktop);
+    }, []);
+
+    // Disable heavy SVG displacement animation on desktop to prevent lag
+    const animationEnabled = animation && animation.scale > 0 && !isDesktop;
     const feColorMatrixRef = useRef<SVGFEColorMatrixElement>(null);
     const hueRotateMotionValue = useMotionValue(180);
     const hueRotateAnimation = useRef<AnimationPlaybackControls | null>(null);
