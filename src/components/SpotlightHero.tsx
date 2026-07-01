@@ -3,7 +3,7 @@ import styles from "../app/page.module.css";
 import { motion } from "framer-motion";
 import TypewriterText from "./TypewriterText";
 
-const RESUME_URL = "https://drive.google.com/file/d/1gnvT8sgoEcVQPHRDMAt12tTM469U4lV4/view?usp=drive_link";
+const RESUME_URL = "https://drive.google.com/file/d/1PlT5xi8FhQsqyq_uWb-zxrB-ZfK1jul8/view?usp=sharing";
 
 export default function SpotlightHero() {
   return (
